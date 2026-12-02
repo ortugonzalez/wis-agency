@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#111714"><title>WIS · Película y sala interactiva</title><link rel="stylesheet" href="aperturas.css"><script defer src="aperturas.js"></script></head>
+<body data-mode="pelicula"><header><a href="/" aria-label="Inicio de WIS"><img src="/logo-transparent.png" width="62" height="48" alt="WIS"></a><nav aria-label="Elegir apertura"><a href="#pelicula">Película</a><a href="#sala">Sala interactiva</a></nav><a class="cases" href="/casos">Proyectos ↗</a></header>
+<main><section class="hero" aria-labelledby="titular">
+<div id="film"><video id="movie" muted playsinline loop preload="metadata" poster="dugas-wide.webp" aria-label="Recreación de un pedido de DUGAS recibido por WhatsApp y preparado para el equipo">
+<source media="(max-width: 720px)" src="dugas-vertical.mp4" type="video/mp4"><source src="dugas-wide.mp4" type="video/mp4"></video>
+<div class="shade"></div><div class="film-caption"><a href="/casos/dugas">DUGAS ↗</a> <span>Recreación del caso</span><p id="shot">Un pedido entra por WhatsApp.</p><div class="film-track"><i></i><i></i><i></i></div></div></div>
+<div id="gallery" hidden>
+<div class="room" id="room" tabindex="0" role="region" aria-label="Sala de proyectos. Arrastrá horizontalmente o usá las flechas del teclado."><div class="ceiling"></div><div class="camera"><div class="walls"></div></div><div class="ground"></div></div>
+<div class="gallery-tools"><span>Deslizá para recorrer</span><div><button id="prev" aria-label="Proyecto anterior">←</button><button id="next" aria-label="Proyecto siguiente">→</button></div></div></div>
+<div class="intro"><p class="kicker">Sistemas digitales para empresas</p><h1 id="titular">Ordenamos lo que hoy depende demasiado de una persona.</h1><div class="actions"><a href="#recorrido">Cómo trabajamos ↓</a><a id="case-link" href="/casos/dugas">Ver caso DUGAS ↗</a></div></div>
+<button id="play" aria-pressed="false">Reproducir película</button><span class="sr" id="announce" aria-live="polite"></span></section>
+<section class="process" id="recorrido"><p>Cómo trabajamos</p><h2>Cada proyecto comienza con una evaluación.</h2><div class="map"><svg aria-hidden="true" viewBox="0 0 800 140" preserveAspectRatio="none"><path id="path" d="M25 112 H130 Q153 112 178 85 L215 48 Q232 34 254 34 H365 Q386 34 414 61 L443 89 Q464 107 489 107 H613 Q636 107 652 87 L691 43 Q705 24 723 24 H775"/><circle id="pin" cx="25" cy="112" r="8"/></svg><div id="stages"></div></div>
+<article aria-live="polite"><h3 id="step-name">Auditoría operativa</h3><p id="detail">Relevamos cómo entra la información, quién decide y dónde se acumula trabajo.</p></article><a href="https://wa.me/5491130035679">Conversemos sobre tu situación ↗</a></section></main></body></html>
