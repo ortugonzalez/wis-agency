@@ -1,83 +1,30 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { caseProfiles } from './site-content';
 import './integrated-scenes.css';
 
-const filmDir = '/pruebas/integrada';
-const chapters = [
-  ['Sitios y landings', 'Una página que abre la primera conversación.'],
-  ['Asistentes', 'Un pedido de WhatsApp llega al equipo con los datos completos.'],
-  ['Documentos', 'Los datos de cada archivo quedan listos para revisar.'],
-  ['Integraciones', 'Los pedidos de dos tiendas se reúnen en un solo registro.'],
-  ['Sistemas a medida', 'Un equipo ve sus clientes, tareas y próximos pasos en un mismo lugar.'],
-] as const;
-const secondsPerChapter = 4;
-
-export function SolutionFilm() {
-  const player = useRef<HTMLVideoElement>(null);
-  const [chapter, setChapter] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const wantsPlay = useRef(true);
-
-  useEffect(() => {
-    const video = player.current;
-    if (!video) return;
-    // The media request can fail before React hydrates the page.
-    if (video.error) { setFailed(true); return; }
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const element = video;
-    let inView = true;
-    function sync() {
-      if (!document.hidden && inView && wantsPlay.current) void element.play().catch(() => {});
-      else element.pause();
-    }
-    function preference() { wantsPlay.current = !motion.matches; sync(); }
-    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
-    observer.observe(element);
-    preference();
-    document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', preference);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      motion.removeEventListener('change', preference);
-    };
-  }, []);
-
-  function seek(index: number) {
-    setChapter(index);
-    const video = player.current;
-    if (video && !failed && video.readyState >= 1) video.currentTime = index * secondsPerChapter;
-  }
-  return <section id="inicio" className="solution-film">
-    <div className="solution-film-copy">
-      <h1>Ordenamos lo que hoy depende demasiado de una persona.</h1>
-      <p>Desde una landing que recibe la primera consulta hasta un sistema a medida que organiza pedidos, tareas y cobros.</p>
-      <a href="#soluciones">Explorar soluciones <ArrowUpRight size={16} /></a>
-    </div>
-    <figure className="solution-film-screen">
-      <div className="solution-film-projection">
-        {failed ? <Image unoptimized alt="" width={960} height={660} src={filmDir + '/plano-' + (chapter + 1) + '.webp'} /> :
-          <video ref={player} loop muted playsInline preload="metadata" aria-label="Película ilustrada de las soluciones de WIS"
-            poster={filmDir + '/plano-1.webp'} src={filmDir + '/alcance-wis.mp4'} onError={() => {setFailed(true); setPlaying(false);}}
-            onTimeUpdate={e => setChapter(Math.min(chapters.length - 1, Math.floor(e.currentTarget.currentTime / secondsPerChapter)))}
-            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />}
-        {!failed && <button type="button" className="film-toggle" aria-label={playing ? 'Pausar película' : 'Reproducir película'} onClick={() => {
-          const video = player.current;
-          if (!video) return;
-          wantsPlay.current = video.paused;
-          if (video.paused) void video.play().catch(() => {}); else video.pause();
-        }}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>}
+export function AgencyIntro() {
+  const [showFilm, setShowFilm] = useState(false);
+  return <section id="inicio" className="agency-intro" aria-labelledby="agency-headline">
+    <div className="wis-home-container">
+      <h1 id="agency-headline">
+        <span>Sitios web y sistemas a medida.</span>{' '}
+        <span>Automatización de procesos.</span>
+      </h1>
+      <div className="agency-actions">
+        <a href="#soluciones">Ver soluciones <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <button type="button" aria-expanded={showFilm} aria-controls="agency-film" onClick={() => setShowFilm(!showFilm)}>
+          {showFilm ? 'Cerrar video' : 'Ver video · 20 s'}
+        </button>
       </div>
-      <figcaption><div className="film-cue"><span>{String(chapter+1).padStart(2,'0')} / 05</span><b>{chapters[chapter][0]}</b></div>
-        <p>{chapters[chapter][1]}</p>
-        <div className="film-timeline" aria-label="Escenas de la película">{chapters.map(([title],i) => <button key={title} type="button" aria-label={'Ver escena · ' + title} aria-pressed={chapter === i} onClick={() => seek(i)} />)}</div>
-      </figcaption>
-    </figure>
+      <div id="agency-film" hidden={!showFilm}>
+        {showFilm && <video controls autoPlay muted playsInline aria-label="Ejemplos de sitios web, asistentes y sistemas de WIS"
+          poster="/pruebas/integrada/plano-1.webp" src="/pruebas/integrada/alcance-wis.mp4" />}
+      </div>
+    </div>
   </section>;
 }
 

@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import Image from 'next/image';
 import { casePath } from './discovery';
-import { ProcessScene, CaseReel } from './motion-scenes';
-import { SolutionFilm, CaseRoom } from './integrated-scenes';
+import { CaseReel } from './motion-scenes';
+import { AgencyIntro, CaseRoom } from './integrated-scenes';
 import { caseProfiles, services } from './site-content';
 import './home-v2.css';
 import './home-case.css';
@@ -22,10 +22,10 @@ const offers: ReadonlyArray<{ number: string; title: string; text: string; examp
 ] as const;
 
 const process = [
-  { number: '01', title: 'Auditoría operativa', text: 'Analizamos cómo funciona hoy la operación: entradas, decisiones, excepciones, responsables y resultados.' },
-  { number: '02', title: 'Análisis de factibilidad', text: 'Definimos qué conviene automatizar, qué requiere una herramienta nueva y qué debe seguir bajo control del equipo.' },
-  { number: '03', title: 'Diseño y prototipo', text: 'Acordamos el alcance, el recorrido y la solución. Cuando es necesario, validamos la idea con una prueba antes de construir.' },
-  { number: '04', title: 'Implementación y evolución', text: 'Construimos, probamos con información real, capacitamos al equipo y acompañamos la mejora del sistema en producción.' },
+  { number: '01', title: 'Auditoría operativa', text: 'Revisamos con el equipo cómo se hace el trabajo y dónde se pierde tiempo.' },
+  { number: '02', title: 'Factibilidad', text: 'Evaluamos las herramientas disponibles, el costo y el beneficio esperado. Con esa información acordamos el alcance.' },
+  { number: '03', title: 'Prototipo', text: 'Probamos el recorrido con un caso real y ajustamos los detalles con quienes van a usar la solución.' },
+  { number: '04', title: 'Implementación', text: 'Ponemos la solución en marcha, capacitamos al equipo y acompañamos las primeras semanas de uso.' },
 ] as const;
 
 const homeCases = caseProfiles.map((item) => ({ ...item, title: item.label, detail: item.summary }));
@@ -63,13 +63,21 @@ export default function HomeV2({ integrated = false }: { integrated?: boolean })
       <a className="wis-home-nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Contacto <ArrowUpRight size={15} /></a>
     </nav>
 
-    {integrated ? <SolutionFilm /> : <section id="inicio" className="wis-home-hero">
+    {integrated ? <AgencyIntro /> : <section id="inicio" className="wis-home-hero">
       <video className="wis-home-hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} loop muted playsInline preload="metadata" poster="/og-image.png" aria-hidden="true"><source src="/wis-loop.mp4" type="video/mp4" /></video>
       <div className="wis-home-hero-overlay" />
       <div className="wis-home-container wis-home-hero-inner"><div className="wis-home-hero-copy"><span className="wis-home-eyebrow">Sistemas digitales para empresas</span><h1>Ordenamos lo que hoy depende demasiado de una persona.</h1><p>Analizamos cómo trabaja hoy tu empresa y construimos la solución que necesita: una landing, un sistema a medida, una automatización o un asistente.</p><div className="wis-home-actions"><a className="wis-home-button wis-home-button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversemos sobre tu situación <ArrowUpRight size={16} /></a><a className="wis-home-text-link" href="#proceso">Conocer nuestro proceso <ArrowUpRight size={15} /></a></div></div><div className="wis-home-hero-note"><button type="button" onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>{playing ? "Pausar video" : "Reproducir video"}</button></div></div>
     </section>}
 
-    <section id="proceso" className="wis-home-section wis-home-process"><div className="wis-home-container"><div className="wis-home-section-intro wis-home-section-intro-wide"><span className="wis-home-eyebrow">01 / Cómo trabajamos</span><h2>Cada proyecto comienza con una evaluación.</h2><p>El primer resultado es entender el problema, definir qué solución tiene sentido y establecer cómo medir si funcionó.</p></div><ProcessScene><div className="wis-home-process-list">{process.map((step) => <article className="wis-home-process-step" key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div></ProcessScene><div className="wis-home-process-note"><Check size={16} /> Si una idea no es viable, lo indicamos antes de que inviertas en desarrollarla.</div></div></section>
+    <section id="proceso" className="agency-method" aria-labelledby="method-heading">
+      <div className="wis-home-container">
+        <h2 id="method-heading">Cómo trabajamos</h2>
+        <ol>{process.map(step => <li key={step.number}>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>)}</ol>
+      </div>
+    </section>
 
     <section id="soluciones" className="wis-home-section wis-home-solutions"><div className="wis-home-container"><div className="wis-home-section-intro"><span className="wis-home-eyebrow">02 / Qué hacemos</span><h2>Soluciones digitales para operaciones reales.</h2><p>Elegí una solución para ver qué proyectos la respaldan.</p></div><div className="wis-home-offers"><div className="wis-home-offer-list" role="tablist" aria-label="Soluciones de WIS">{offers.map((offer) => <button className={`wis-home-offer${activeOfferNumber === offer.number ? ' is-active' : ''}`} key={offer.number} type="button" role="tab" aria-selected={activeOfferNumber === offer.number} onClick={() => setActiveOfferNumber(offer.number)}><span className="wis-home-offer-number">{offer.number}</span><span className="wis-home-offer-title">{offer.title}</span><ArrowUpRight size={17} /></button>)}</div><div className="wis-home-offer-detail" role="tabpanel"><span className="wis-home-offer-detail-label">{activeOffer.number} / Solución</span><h3>{activeOffer.title}</h3><p>{activeOffer.text}</p><small>{activeOffer.examples}</small><div className="wis-home-offer-examples"><span>Casos relacionados</span><div>{relatedCases.map((item) => <a key={item.name} href="#casos" onClick={() => setProjectName(item.name)}>{item.name} <ArrowUpRight size={14} /></a>)}</div></div></div></div></div></section>
 
