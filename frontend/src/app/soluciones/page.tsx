@@ -1,14 +1,10 @@
+import { pageMeta } from '../discovery';
 import type { Metadata } from 'next';
 import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { solutionCategories, solutions, siteUrl } from '../site-content';
 import './solutions-page.css';
 
-export const metadata: Metadata = {
-  title: 'Soluciones para empresas | WIS Agency',
-  description: 'Asistentes, automatizaciones, landing pages, CRMs internos y sistemas a medida para ordenar operaciones reales.',
-  alternates: { canonical: `${siteUrl}/soluciones` },
-  openGraph: { title: 'Soluciones para empresas | WIS Agency', description: 'Asistentes, automatizaciones y sistemas a medida para empresas.', url: `${siteUrl}/soluciones`, images: ['/og-image.png'] },
-};
+export const metadata: Metadata = pageMeta('Soluciones digitales para empresas', 'Asistentes, CRMs, automatizaciones y sistemas a medida para empresas.', '/soluciones');
 
 export default function SolutionsPage() {
   const jsonLd = { '@context': 'https://schema.org', '@graph': [

@@ -252,10 +252,10 @@ export const caseProfiles = [
     name: 'Administración Bruno',
     label: 'Automatización administrativa',
     summary: 'Extractos bancarios convertidos en información administrativa más ordenada.',
-    before: 'Cada día se invertía entre una y dos horas por consorcio para descargar extractos bancarios y preparar los movimientos antes de poder revisarlos.',
+    before: 'Cada día se dedicaban entre una y dos horas a descargar los extractos bancarios de los consorcios y preparar los movimientos antes de poder revisarlos.',
     after: 'Automatizamos la descarga y el orden de la información para generar un reporte diario con los movimientos listos para revisar. El equipo recibe una vista más clara y puede concentrarse en las excepciones, en lugar de repetir la misma tarea todos los días.',
     comparisons: [
-      { label: 'Descarga', before: 'Cada consorcio requería entre una y dos horas diarias de descarga y preparación manual.', after: 'El circuito automatizado obtiene la información y la incorpora sin repetir el recorrido consorcio por consorcio.' },
+      { label: 'Descarga', before: 'Descargar y preparar los extractos de los consorcios llevaba entre una y dos horas al día.', after: 'El circuito automatizado obtiene la información y la incorpora sin repetir el recorrido consorcio por consorcio.' },
       { label: 'Orden', before: 'Los movimientos debían acomodarse antes de poder analizarlos.', after: 'Los datos se normalizan y quedan agrupados para una revisión más directa.' },
       { label: 'Resultado', before: 'El equipo dedicaba tiempo a preparar la información antes de detectar excepciones.', after: 'Recibe un reporte diario y puede enfocar la atención en los movimientos que realmente necesitan revisión.' },
     ],

@@ -1,3 +1,4 @@
+import { casePath } from '../discovery';
 import { NextResponse } from 'next/server';
 import { caseProfiles, services, siteUrl, solutions } from '../site-content';
 
@@ -19,7 +20,7 @@ ${services.map((service) => `- ${siteUrl}/servicios/${service.slug} — ${servic
 ${solutions.map((solution) => `- ${siteUrl}/soluciones/${solution.slug} — ${solution.title}. Ejemplo: ${solution.exampleNote}`).join('\n')}
 
 ## Portfolio y ejemplos
-${caseProfiles.map((client) => `- ${client.name} — ${client.summary}`).join('\n')}
+${caseProfiles.map((client) => `- ${siteUrl}${casePath(client.name)} — ${client.name}: ${client.summary}`).join('\n')}
 
 ## Contacto
 - WhatsApp: https://wa.me/5491130035679
