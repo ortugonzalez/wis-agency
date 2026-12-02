@@ -8,6 +8,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN mkdir -p public
+RUN node -e "const fs=require('fs'); const key=require('crypto').randomUUID().replace(/-/g,''); fs.writeFileSync('public/'+key+'.txt',key)"
 RUN npm run build
 
 FROM node:18-alpine AS runner

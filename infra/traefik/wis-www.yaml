@@ -1,0 +1,20 @@
+http:
+  routers:
+    wis-www-http:
+      entryPoints: [http]
+      rule: 'Host("www.wis-agency.com")'
+      service: noop@internal
+      middlewares: [wis-www-canonical]
+    wis-www-https:
+      entryPoints: [https]
+      rule: 'Host("www.wis-agency.com")'
+      tls:
+        certResolver: letsencrypt
+      service: noop@internal
+      middlewares: [wis-www-canonical]
+  middlewares:
+    wis-www-canonical:
+      redirectRegex:
+        regex: '^https?://www\.wis-agency\.com(?::[0-9]+)?(.*)$'
+        replacement: 'https://wis-agency.com${1}'
+        permanent: true
