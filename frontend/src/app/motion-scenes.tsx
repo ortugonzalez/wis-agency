@@ -68,8 +68,7 @@ export function CaseReel({ selected, onSelect }: { selected: string; onSelect: (
       if (drag.current?.moved && event.detail) event.stopPropagation();
       drag.current = null;
     }}>
-      {caseProfiles.map((item,index) => <button key={item.name} type="button" aria-label={item.name} aria-pressed={selected === item.name} onClick={() => onSelect(item.name)}>
-        <small>{String(index + 1).padStart(2,'0')}</small>
+      {caseProfiles.map(item => <button key={item.name} type="button" aria-label={item.name} aria-pressed={selected === item.name} onClick={() => onSelect(item.name)}>
         {item.logo ? <Image src={item.logo} alt="" width={136} height={68} draggable={false} /> : <strong>{item.name}</strong>}
       </button>)}
     </div>

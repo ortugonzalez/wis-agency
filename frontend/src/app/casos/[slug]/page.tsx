@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import { CaseMark } from '../../case-mark';
 import { caseProfiles, siteUrl } from '../../site-content';
 import { casePath, pageMeta } from '../../discovery';
 import '../cases-page.css';
@@ -26,7 +26,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context':'https://schema.org', '@graph':graph }) }} />
     <nav aria-label="Ruta de navegación" className="case-portfolio-nav"><a href="/">WIS</a><a href="/casos">Todos los casos</a></nav>
     <article className="case-portfolio-hero">
-      {item.logo && <Image src={item.logo} alt={item.name} width={180} height={64} style={{objectFit:'contain',maxHeight:80}} />}
+      <CaseMark item={item} eager />
       <h1>{title}</h1><p>{item.summary}</p>
       <h2>¿Cómo trabajaba el equipo?</h2><p>{item.before}</p>
       <h2>¿Qué implementó WIS?</h2><p>{item.after}</p>

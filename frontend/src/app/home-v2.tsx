@@ -75,7 +75,7 @@ export default function HomeV2({ integrated = false }: { integrated?: boolean })
     </section>
 
 
-    <section id="casos" className="wis-home-section wis-home-cases"><div className="wis-home-container"><div className="wis-home-section-intro"><span className="wis-home-eyebrow">03 / Casos WIS</span><h2>Proyectos que muestran cómo trabajamos.</h2><p>El punto de partida, lo que construimos y cómo cambia la operación después.</p></div>
+    <section id="casos" className="wis-home-section wis-home-cases"><div className="wis-home-container"><div className="wis-home-section-intro"><span className="wis-home-eyebrow">Casos WIS</span><h2>Proyectos que muestran cómo trabajamos.</h2><p>El punto de partida, lo que construimos y cómo cambia la operación después.</p></div>
       {integrated ? <CaseRoom selected={projectName} onSelect={setProjectName} /> : <CaseReel selected={projectName} onSelect={setProjectName} />}
       <article className="wis-home-case selected-case" key={project.name} aria-label={project.name}>
         <h3>{project.title}</h3><p>{project.summary}</p>
@@ -83,7 +83,7 @@ export default function HomeV2({ integrated = false }: { integrated?: boolean })
         <div className="wis-home-case-footer"><a href={casePath(project.name)}>Leer el caso de {project.name} <ArrowUpRight size={15}/></a></div>
       </article><a className="wis-home-section-link" href="/casos">Ver todos los casos <ArrowUpRight size={15} /></a></div></section>
 
-    <section id="contacto" className="wis-home-final-cta"><div className="wis-home-container wis-home-final-inner"><div><span className="wis-home-eyebrow">04 / Próximo paso</span><h2>¿Existe un desafío distinto para tu empresa?</h2><p>Conversemos sobre la operación, el objetivo y la solución que puede hacer la diferencia.</p></div><a className="wis-home-button wis-home-button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Conversemos sobre tu situación</a></div></section>
+    <section id="contacto" className="wis-home-final-cta"><div className="wis-home-container wis-home-final-inner"><div><span className="wis-home-eyebrow">Próximo paso</span><h2>¿Existe un desafío distinto para tu empresa?</h2><p>Conversemos sobre la operación, el objetivo y la solución que puede hacer la diferencia.</p></div><a className="wis-home-button wis-home-button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Conversemos sobre tu situación</a></div></section>
 
     <footer className="wis-home-footer"><nav className="wis-home-container discovery-links" aria-label="Explorar WIS"><a href="/soluciones">Todas las soluciones</a><a href="/recursos">Guías prácticas</a>{services.map(service => <a href={'/servicios/' + service.slug} key={service.slug}>{service.keyword}</a>)}</nav><div className="wis-home-container wis-home-footer-inner"><Brand /><div><a href="mailto:ortu@wis-agency.com">ortu@wis-agency.com</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a><a href="https://www.linkedin.com/in/octavio-ortu-gonzalez-pereyra-011819200/" target="_blank" rel="noreferrer">LinkedIn</a></div><small>© 2026 WIS Agency · Argentina + LATAM</small></div></footer>
     <a className="wis-home-floating-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Escribir por WhatsApp"><MessageCircle size={20} /></a>

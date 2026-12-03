@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
+import { CaseMark } from './case-mark';
 import { caseProfiles } from './site-content';
 import './integrated-scenes.css';
 
@@ -95,8 +95,7 @@ export function CaseRoom({selected,onSelect}: {selected:string; onSelect:(name:s
       }}>
       <div className="room-camera" aria-hidden="true"><div className="room-walls">
         {caseProfiles.map((item,i)=><div className="room-wall" key={item.name} style={{'--angle':(-i*angle)+'deg','--wall':colors[i % colors.length]} as CSSProperties}>
-          <div className="room-exhibit"><small>{String(i+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</small>
-            {item.logo ? <Image unoptimized width={295} height={165} alt="" draggable={false} src={item.logo} /> : <strong>{item.name}</strong>}</div>
+          <CaseMark item={item} eager />
           <div className="room-plaque">{item.label}</div>
         </div>)}
       </div></div>

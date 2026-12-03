@@ -1,0 +1,15 @@
+.case-mark { display: grid; place-items: center; width: 100%; min-width: 0; }
+.case-mark img {
+  display: block; width: min(84%, 300px); height: clamp(108px, 12vw, 165px);
+  object-fit: contain; object-position: center; pointer-events: none;
+}
+.case-mark img:is([src*="bristol"],[src*="dona-francesca"],[src*="qualityhard"]) {
+  height: clamp(150px, 15vw, 205px);
+}
+.case-mark strong { color: #f6eddb; font: 500 clamp(32px, 5vw, 64px)/1 Georgia, serif; }
+.case-portfolio-page .case-mark { padding-block: 10px; }
+.case-portfolio-heading { text-align: center; }
+.case-portfolio-heading h2 { font: 400 clamp(22px, 3vw, 32px)/1.2 Georgia, serif; margin: 12px auto 0; }
+.case-portfolio-page .case-mark:has(img:is([src*="bristol"],[src*="imepho"],[src*="pacifico"])) {
+  background: #e8e1d2;
+}
