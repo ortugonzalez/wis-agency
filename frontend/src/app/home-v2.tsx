@@ -14,12 +14,6 @@ import './motion-scenes.css';
 
 const WHATSAPP_URL = 'https://wa.me/5491130035679';
 
-const offers: ReadonlyArray<{ number: string; title: string; text: string; examples: string; caseNames: readonly string[] }> = [
-  { number: '01', title: 'Presencia digital', text: 'Landing pages y sitios que explican mejor el negocio, presentan la propuesta y reciben consultas.', examples: 'Landing · sitio institucional · portal comercial', caseNames: ['Movimientos Indumec'] },
-  { number: '02', title: 'Sistemas de gestión', text: 'Plataformas internas, CRMs y herramientas propias para ordenar clientes, tareas y decisiones.', examples: 'CRM interno · recompra · tablero operativo · sistema de gestión', caseNames: ['Administración Pacífico', 'Hotel Bristol', 'Movimientos Indumec'] },
-  { number: '03', title: 'Automatización operativa', text: 'Procesos existentes que pueden funcionar con menos carga manual y mejor seguimiento.', examples: 'Documentos · extractos · cobranzas · liquidación', caseNames: ['IMEPHO', 'Administración Bruno', 'Doña Francisca', 'Metzeler Joyas'] },
-  { number: '04', title: 'Asistentes para clientes y equipos', text: 'Asistentes que toman pedidos, responden consultas y derivan cada caso con el contexto necesario.', examples: 'Pedidos · WhatsApp · stock · consultas internas', caseNames: ['DUGAS', 'QUALITYHARD'] },
-] as const;
 
 const process = [
   { number: '01', title: 'Auditoría operativa', text: 'Revisamos con el equipo cómo se hace el trabajo y dónde se pierde tiempo.' },
@@ -38,9 +32,6 @@ function Brand() {
 }
 
 export default function HomeV2({ integrated = false }: { integrated?: boolean }) {
-  const [activeOfferNumber, setActiveOfferNumber] = useState(offers[0].number);
-  const activeOffer = offers.find((offer) => offer.number === activeOfferNumber) ?? offers[0];
-  const relatedCases = featuredCases.filter((item) => activeOffer.caseNames.includes(item.name));
   const [projectName, setProjectName] = useState<string>(featuredCases[0].name);
   const project = featuredCases.find(item => item.name === projectName) ?? featuredCases[0];
   const video = useRef<HTMLVideoElement>(null);
@@ -59,7 +50,7 @@ export default function HomeV2({ integrated = false }: { integrated?: boolean })
   return <main className={integrated ? 'wis-home integrated-home' : 'wis-home'}>
 
     <nav className="wis-home-nav" aria-label="Navegación principal">
-      <a href="#inicio" aria-label="WIS, volver al inicio"><Brand /></a><div className="wis-home-nav-links"><a href="#soluciones">Qué hacemos</a><a href="#proceso">Cómo trabajamos</a><a href="#casos">Casos</a></div>
+      <a href="#inicio" aria-label="WIS, volver al inicio"><Brand /></a><div className="wis-home-nav-links"><a href="#proceso">Cómo trabajamos</a><a href="#casos">Casos</a></div>
       <a className="wis-home-nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Contacto <ArrowUpRight size={15} /></a>
     </nav>
 
@@ -76,10 +67,13 @@ export default function HomeV2({ integrated = false }: { integrated?: boolean })
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>)}</ol>
+        <div id="soluciones" className="agency-method-links">
+          <a href="/soluciones">Ver soluciones <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href="#casos">Ver casos de éxito <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
       </div>
     </section>
 
-    <section id="soluciones" className="wis-home-section wis-home-solutions"><div className="wis-home-container"><div className="wis-home-section-intro"><span className="wis-home-eyebrow">02 / Qué hacemos</span><h2>Soluciones digitales para operaciones reales.</h2><p>Elegí una solución para ver qué proyectos la respaldan.</p></div><div className="wis-home-offers"><div className="wis-home-offer-list" role="tablist" aria-label="Soluciones de WIS">{offers.map((offer) => <button className={`wis-home-offer${activeOfferNumber === offer.number ? ' is-active' : ''}`} key={offer.number} type="button" role="tab" aria-selected={activeOfferNumber === offer.number} onClick={() => setActiveOfferNumber(offer.number)}><span className="wis-home-offer-number">{offer.number}</span><span className="wis-home-offer-title">{offer.title}</span><ArrowUpRight size={17} /></button>)}</div><div className="wis-home-offer-detail" role="tabpanel"><span className="wis-home-offer-detail-label">{activeOffer.number} / Solución</span><h3>{activeOffer.title}</h3><p>{activeOffer.text}</p><small>{activeOffer.examples}</small><div className="wis-home-offer-examples"><span>Casos relacionados</span><div>{relatedCases.map((item) => <a key={item.name} href="#casos" onClick={() => setProjectName(item.name)}>{item.name} <ArrowUpRight size={14} /></a>)}</div></div></div></div></div></section>
 
     <section id="casos" className="wis-home-section wis-home-cases"><div className="wis-home-container"><div className="wis-home-section-intro"><span className="wis-home-eyebrow">03 / Casos WIS</span><h2>Proyectos que muestran cómo trabajamos.</h2><p>El punto de partida, lo que construimos y cómo cambia la operación después.</p></div>
       {integrated ? <CaseRoom selected={projectName} onSelect={setProjectName} /> : <CaseReel selected={projectName} onSelect={setProjectName} />}

@@ -7,23 +7,33 @@ import { caseProfiles } from './site-content';
 import './integrated-scenes.css';
 
 export function AgencyIntro() {
-  const [showFilm, setShowFilm] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncPlayback() {
+      if (motion.matches) video?.pause();
+      else void video?.play().catch(() => { /* Native controls remain available. */ });
+    }
+    syncPlayback();
+    motion.addEventListener('change', syncPlayback);
+    return () => motion.removeEventListener('change', syncPlayback);
+  }, []);
   return <section id="inicio" className="agency-intro" aria-labelledby="agency-headline">
-    <div className="wis-home-container">
+    <div className="wis-home-container agency-intro-layout">
+      <div>
       <h1 id="agency-headline">
         <span>Sitios web y sistemas a medida.</span>{' '}
         <span>Automatización de procesos.</span>
       </h1>
       <div className="agency-actions">
-        <a href="#soluciones">Ver soluciones <ArrowUpRight size={15} aria-hidden="true" /></a>
-        <button type="button" aria-expanded={showFilm} aria-controls="agency-film" onClick={() => setShowFilm(!showFilm)}>
-          {showFilm ? 'Cerrar video' : 'Ver video · 20 s'}
-        </button>
+        <a href="#proceso">Cómo trabajamos <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
-      <div id="agency-film" hidden={!showFilm}>
-        {showFilm && <video controls autoPlay muted playsInline aria-label="Ejemplos de sitios web, asistentes y sistemas de WIS"
-          poster="/pruebas/integrada/plano-1.webp" src="/pruebas/integrada/alcance-wis.mp4" />}
       </div>
+      <video ref={player} id="agency-film" controls muted playsInline loop preload="auto" width={960} height={660}
+        aria-label="Ejemplos de sitios web, asistentes y sistemas de WIS"
+        poster="/pruebas/integrada/plano-1.webp" src="/pruebas/integrada/alcance-wis.mp4" />
     </div>
   </section>;
 }

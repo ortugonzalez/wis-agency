@@ -7,22 +7,29 @@
   color: #f5f0e4;
   padding-block: clamp(56px, 8vw, 120px);
 }
+.agency-intro-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(24px,4vw,60px); }
 .agency-intro h1 {
   margin: 0;
-  font: 400 clamp(26px, 5.15vw, 77px)/1.14 Georgia, serif;
+  font: 400 clamp(24px, 3.4vw, 53px)/1.14 Georgia, serif;
   letter-spacing: -.045em;
 }
 .agency-intro h1 span { display: block; }
 .agency-intro h1 span + span { color: #d2d4c8; }
 .agency-actions { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); margin-top: clamp(25px, 3.5vw, 48px); }
-.agency-actions a, .agency-actions button {
+.agency-actions a {
   min-height: 44px; display: inline-flex; align-items: center; gap: 9px;
   border: 0; padding: 0; font: inherit; font-size: 15px; background: transparent;
 }
 .agency-actions a { color: #efd18c; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #867748; }
-.agency-actions button { color: #d5d8ce; }
-.agency-actions button:hover { text-decoration: underline; text-underline-offset: 5px; }
-#agency-film video { display: block; margin-top: 20px; width: min(100%, 640px); aspect-ratio: 960/660; }
+#agency-film { display: block; width: 100%; height: auto; aspect-ratio: 960/660; background: #ae935f; }
+.agency-method-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
+.agency-method-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
+@media(max-width: 820px) {
+  .agency-intro { padding-block: 32px; }
+  .agency-intro-layout { grid-template-columns: 1fr; gap: 20px; }
+  #agency-film { width: min(100%, 520px); }
+  .agency-actions { margin-top: 12px; }
+}
 .agency-method { background: #f0ede3; color: #1f2823; padding-block: clamp(44px, 5.2vw, 82px); }
 .agency-method h2 { margin: 0 0 clamp(24px, 3vw, 46px); font: 400 clamp(32px, 3.3vw, 52px)/1.15 Georgia, serif; letter-spacing: -.04em; }
 .agency-method ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 42px); list-style: none; margin: 0; padding: 0; }
