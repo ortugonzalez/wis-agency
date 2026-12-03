@@ -6,30 +6,18 @@ import Image from 'next/image';
 import { caseProfiles } from './site-content';
 import './integrated-scenes.css';
 
-// Repeat the opening shot at the end so the loop returns without a jump.
-const introShots = [1, 2, 3, 4, 5, 1];
+import { HeroFilm } from './hero-film';
 
 export function AgencyIntro() {
   return <section id="inicio" className="agency-intro" aria-labelledby="agency-headline">
-    <div className="wis-home-container agency-intro-layout">
-      <div>
+    <HeroFilm />
+    <div className="wis-home-container agency-intro-copy">
       <h1 id="agency-headline">
         <span>Sitios web y sistemas a medida.</span>{' '}
         <span>Automatización de procesos.</span>
       </h1>
       <div className="agency-actions">
         <a href="#proceso">Cómo trabajamos <ArrowUpRight size={15} aria-hidden="true" /></a>
-      </div>
-      </div>
-      <div id="agency-film" role="img" aria-label="Sitios web, pedidos por WhatsApp, documentos, ventas y sistemas de gestión">
-        <div className="agency-film-strip" aria-hidden="true">
-          {introShots.map((shot, position) => (
-            <div className="agency-film-shot" key={position}>
-              <Image src={'/pruebas/integrada/plano-' + shot + '.webp'} alt="" width={960} height={660}
-                unoptimized loading="eager" fetchPriority={position === 0 ? 'high' : 'auto'} draggable={false} />
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   </section>;
