@@ -1,25 +1,36 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
+
+// Position, size, fall duration and phase. Negative delays populate the first frame.
+const paperSlips = [
+  [6, 24, 7, -2], [17, 34, 9, -6], [34, 18, 6, -4],
+  [52, 26, 8, -1], [66, 19, 6, -3], [82, 32, 9, -4], [94, 23, 7, -6],
+] as const;
 
 export function HeroFilm() {
-  const video = useRef<HTMLVideoElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!video.current) return;
-    const film: HTMLVideoElement = video.current;
+    const element = stage.current;
+    if (!element) return;
+    const films = element.querySelectorAll('video');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     function sync() {
-      if (motion.matches || !visible || document.hidden) film.pause();
-      else void film.play().catch(() => {});
+      const active = !motion.matches && visible && !document.hidden;
+      element?.style.setProperty('--fall-state', active ? 'running' : 'paused');
+      films.forEach(film => {
+        if (active) void film.play().catch(() => {});
+        else film.pause();
+      });
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
-    observer.observe(film);
+    observer.observe(element);
     document.addEventListener('visibilitychange', sync);
     motion.addEventListener('change', sync);
     return () => {
@@ -95,9 +106,18 @@ export function HeroFilm() {
     return () => { interaction.removeEventListener('change', sync); stop(); };
   }, []);
 
-  return <div id="agency-film" aria-hidden="true">
-    <video ref={video} muted playsInline loop disablePictureInPicture disableRemotePlayback
+  return <div id="agency-film" ref={stage} aria-hidden="true">
+    <video muted playsInline loop disablePictureInPicture disableRemotePlayback
       tabIndex={-1} preload="none" poster="/wis-loop-poster.webp" src="/wis-loop.mp4" />
+    <div className="agency-solutions-film">
+      <video muted playsInline loop disablePictureInPicture disableRemotePlayback
+        tabIndex={-1} preload="none" poster="/pruebas/integrada/plano-1.webp" src="/wis-soluciones-loop.mp4" />
+    </div>
+    <div className="agency-falling-documents">
+      {paperSlips.map(([left, size, duration, delay]) => (
+        <i key={left} style={{left: left + '%', width: size + 'px', '--duration': duration + 's', '--delay': delay + 's'} as CSSProperties} />
+      ))}
+    </div>
     <canvas ref={canvas} className="agency-cursor-light" />
   </div>;
 }

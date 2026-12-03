@@ -15,8 +15,31 @@
 }
 #agency-film { overflow: hidden; user-select: none; background: center / cover url('/wis-loop-poster.webp'); }
 #agency-film video { display: block; object-fit: cover; }
+.agency-solutions-film {
+  position: absolute; inset: 0 0 0 auto; width: 84%;
+  background: center / cover url('/pruebas/integrada/plano-1.webp');
+  mask-image: linear-gradient(90deg, transparent, #0003 17%, #000d 52%, black 82%);
+}
+.agency-falling-documents {
+  position: absolute; inset: 0; overflow: hidden; container-type: size;
+}
+.agency-falling-documents i {
+  position: absolute; top: -45px; aspect-ratio: 3 / 4;
+  border: 1px solid #ffe6ad; border-radius: 1px;
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #8b744a 4px 5px) center / 62% 52% no-repeat, linear-gradient(127deg,#fff1c2,#c1a16a);
+  box-shadow: 1px 3px 8px #28231844;
+  animation: wis-paper-fall var(--duration) linear var(--delay) infinite;
+  animation-play-state: var(--fall-state, paused);
+}
+@keyframes wis-paper-fall {
+  0% { opacity: 0; transform: translate3d(0,0,0) rotate(-18deg); }
+  12% { opacity: .73; }
+  50% { transform: translate3d(18px,50cqh,0) rotate(21deg) rotateY(44deg); }
+  84% { opacity: .48; }
+  100% { opacity: 0; transform: translate3d(-6px,calc(100cqh + 52px),0) rotate(-10deg) rotateY(-30deg); }
+}
 #agency-film::after {
-  content: ''; background: linear-gradient(0deg, rgb(6 10 8 / 80%), rgb(6 10 8 / 33%) 40%, transparent 78%);
+  content: ''; background: linear-gradient(0deg, rgb(6 10 8 / 92%), rgb(6 10 8 / 60%) 35%, transparent 76%);
 }
 .agency-cursor-light { z-index: 1; }
 .agency-intro-copy { position: relative; z-index: 2; }
@@ -36,11 +59,16 @@
   text-decoration: underline; text-decoration-color: #ceb784; text-underline-offset: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
-  #agency-film video, .agency-cursor-light { display: none; }
+  #agency-film video, .agency-cursor-light, .agency-falling-documents { display: none; }
 }
 .agency-method-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
 .agency-method-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
 @media(max-width: 820px) {
+  .agency-solutions-film {
+    inset: 8% 0 auto; width: 100%; height: auto; aspect-ratio: 960 / 660; max-height: 73%;
+    mask-image: linear-gradient(180deg,transparent,black 14% 77%,transparent);
+  }
+  #agency-film .agency-solutions-film video { object-fit: contain; }
   .agency-intro { min-height: min(85svh, 760px); padding-block: 108px 46px; }
   .agency-intro h1 { font-size: clamp(18px, 6vw, 49px); }
   .agency-actions { margin-top: 18px; }
